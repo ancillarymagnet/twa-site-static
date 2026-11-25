@@ -10,9 +10,6 @@ import { getEntry } from 'astro:content';
 const siteEntry = await getEntry('site', 'site');
 const siteData = siteEntry.data;
 
-const V = '261111v01';
-const m = (name: string) => ({ src: `/gpl/gpl-${name}-${V}.mp4`, poster: `/gpl/gpl-${name}-${V}.webp` });
-
 // Labels and tags: Noah's copy (artifact comments, 2026-11-11).
 const play = [
 	{ src: '/gpl/gpl-mechanics-261112v08.mp4', poster: '/gpl/gpl-mechanics-261112v08.webp', label: 'Draw the line', tag: 'Constantly-shifting dynamics explore the space of drawing-enabled team physics puzzling.' },
@@ -34,10 +31,10 @@ const phones = [
 	['team-reveal', 'Two players side by side, both phones reading HERE WE GO as the match starts'],
 ].map(([name, alt]) => ({ src: `/gpl/gpl-phone-${name}-261112v01.webp`, alt }));
 
-// Clip 3 v02: the 13:17 Noclip match (v01 showed a sim winning). Clip 4: the 11-12 13:53 named-player
-// match (rory beats k8lyn, lucha look), captured with the sims' chat muted.
+// 261124v02: the same 4 matches and looks re-baked with no venue handle; replays from an 11-24 named-player
+// match (no sim names). Clip 4's team is k8lyn.
 const clip = (file: string) => ({ src: `/gpl/gpl-${file}.mp4`, poster: `/gpl/gpl-${file}.webp` });
-const matchClips = [clip('match-clip-1-261112v02'), m('match-clip-2'), clip('match-clip-3-261111v02'), clip('match-clip-4-261112v01')];
+const matchClips = [1, 2, 3, 4].map((n) => clip(`match-clip-${n}-261124v02`));
 // Award cards from every game. Each swap brings in a card from a different game than the one leaving.
 // The first four are the row's opening hand: one per game.
 const award = (file: string, alt: string) => ({ src: `/gpl/gpl-award-${file}.webp`, alt: `Award card: ${alt}`, game: alt.split(', from ')[1] });
