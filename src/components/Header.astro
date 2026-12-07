@@ -3,7 +3,6 @@ import TopBar from './TopBar.astro';
 import Ticker from './Ticker.astro';
 
 export interface Props {
-	status: string;
 	meta?: string;
 	ticker: string;
 	ctaHref?: string;
@@ -14,10 +13,10 @@ export interface Props {
 const NAV_LINKS = [
 	{ label: 'DEVELOPERS', href: '/dev' },
 	{ label: 'PLATFORM', href: '/platform' },
+	{ label: 'JOBS', href: '/jobs' },
 ];
 
 const {
-	status,
 	meta,
 	ticker,
 	ctaHref = '/#signup',
@@ -29,7 +28,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 <header class="header">
 	<div class="header-inner">
-		<div class="top-bar-slot"><TopBar status={status} meta={meta} /></div>
+		<div class="top-bar-slot"><TopBar meta={meta} /></div>
 		<nav class="nav" aria-label="Primary">
 			{NAV_LINKS.map((link) => (
 				<a
@@ -65,7 +64,6 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 			>{link.label}</a>
 		))}
 		<div class="menu-status">
-			<span class="ticket"><span class="dot" aria-hidden="true"></span>{status}</span>
 			{meta && <span class="menu-meta">{meta}</span>}
 		</div>
 	</div>
@@ -231,20 +229,5 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 			color: #888;
 		}
 
-		.ticket {
-			display: flex;
-			align-items: center;
-			gap: 8px;
-			white-space: nowrap;
-		}
-
-		.dot {
-			width: 6px;
-			height: 6px;
-			border-radius: 50%;
-			background: var(--color-text);
-			box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-			animation: tw-pulse 1.8s ease-in-out infinite;
-		}
 	}
 </style>

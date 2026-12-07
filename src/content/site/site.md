@@ -8,7 +8,6 @@ description: "We're making places playable. Follow along as we invent a new medi
 # Top status bar (above ticker)
 
 topBar:
-  status: "SIGNUPS OPEN"
   meta: "EST. 2024 · CULVER CITY"
 
 # Infinite ticker copy (single string, will repeat)

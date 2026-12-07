@@ -8,7 +8,6 @@ const siteCollection = defineCollection({
     subtitle: z.string(),
     description: z.string(),
     topBar: z.object({
-      status: z.string(),
       meta: z.string(),
     }),
     ticker: z.string(),
