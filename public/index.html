@@ -228,8 +228,10 @@
   /* desktop: copy left, reel right — mirrors the developer drop below (art left, copy right) */
   @media (min-width:769px){
     .gpl{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-    .gpl .stage{order:2;border-right:0;border-left:1px solid var(--rule)}
-    section.gpl>.copy{order:1;display:grid;justify-content:end;justify-items:start;align-content:center} /* text block hugs the reel, like the dev drop's copy hugs its art */
+    /* reel centers vertically when the copy column is taller (narrow desktop), like the dev art does;
+       the divider lives on the copy so it still runs full height */
+    .gpl .stage{order:2;border-right:0;align-self:center}
+    section.gpl>.copy{order:1;border-right:1px solid var(--rule);display:grid;justify-content:end;justify-items:start;align-content:center} /* text block hugs the reel, like the dev drop's copy hugs its art */
   }
   .gpl .stage{display:block;cursor:pointer;position:relative;aspect-ratio:16/9;background:#050505;border-right:1px solid var(--rule);z-index:1}
   .gpl .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
