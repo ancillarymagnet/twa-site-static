@@ -68,6 +68,16 @@
   .btn{display:inline-block;border:1px solid #fff;color:#fff;padding:12px 18px;text-decoration:none;width:max-content;transition:background .2s ease,color .2s ease}
   .btn:hover{background:#fff;color:var(--bg)}
 
+  /* WHAT — one-line statement of what Third Wave is, right under the hero/ticker; words build in/out on scroll */
+  .what{border-bottom:1px solid var(--rule);padding:72px 30px;display:flex;justify-content:center;text-align:center}
+  .what h2{font-family:var(--font-display);font-weight:700;letter-spacing:-0.025em;line-height:1.08;font-size:clamp(28px,3.6vw,48px);max-width:24ch;text-wrap:balance}
+  .what h2 .w{display:inline-block}
+  @media (prefers-reduced-motion: no-preference){
+    .what h2 .w{transition:opacity 520ms cubic-bezier(.33,1,.68,1),transform 520ms cubic-bezier(.33,1,.68,1),filter 520ms cubic-bezier(.33,1,.68,1);transition-delay:calc(45ms * var(--w,0))}
+    .what.away h2 .w{opacity:0;transform:translateY(.4em);filter:blur(4px);transition-duration:200ms;transition-timing-function:cubic-bezier(.32,0,.67,0);transition-delay:calc(15ms * var(--w,0))}
+  }
+  @media (max-width:768px){ .what{padding:48px 20px} }
+
   /* DEV — graphic drop, art + copy */
   .drop{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
   .drop .art{display:flex;align-items:center;justify-content:center;padding:44px;border-right:1px solid var(--rule)}
@@ -279,7 +289,12 @@
       </div>
     </div>
   </section>
-  <div class="ticker"><a href="/garys-party-line"><span class="track" aria-hidden="true">A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · NO GOGGLES · NO CONTROLLERS · BRING YOUR PHONE · IRL 4 EVER · A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · NO GOGGLES · NO CONTROLLERS · BRING YOUR PHONE · IRL 4 EVER · </span><span class="sr-only">Now playing: Gary's Party Line. A new medium · 100 players · one screen · not a game, not a movie · no goggles · no controllers · bring your phone · IRL 4 ever</span></a></div>
+  <div class="ticker"><a href="/garys-party-line"><span class="track" aria-hidden="true">A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · </span><span class="sr-only">Now playing: Gary's Party Line. A new medium · 100 players · one screen · not a game, not a movie · bring your phone · IRL 4 ever</span></a></div>
+
+  <!-- WHAT WE DO -->
+  <section class="what">
+    <h2>Third Wave makes big-screen, big-group games using players’ phones as controllers.</h2>
+  </section>
 
   <!-- NOW PLAYING / Gary's Party Line (art side: a 4-scene reel, see the script at the end) -->
   <section class="gpl" id="gpl">
@@ -558,6 +573,17 @@
         };
         ['touchend', 'click'].forEach((t) => document.addEventListener(t, kick, { passive: true }));
       }
+    })();
+  </script>
+  <script>
+    // WHAT: split the statement into words so each builds in (staggered) when scrolled to and off when it leaves.
+    (() => {
+      const sec = document.querySelector('.what'); if (!sec) return;
+      const h = sec.querySelector('h2');
+      const words = h.textContent.trim().split(/\s+/);
+      h.setAttribute('aria-label', h.textContent.trim()); sec.classList.add('away');
+      h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--w:${i}">${w}</span>`).join(' ');
+      new IntersectionObserver(([e]) => sec.classList.toggle('away', !e.isIntersecting), { threshold: 0.4 }).observe(sec);
     })();
   </script>
 </body>
