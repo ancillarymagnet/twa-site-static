@@ -81,7 +81,10 @@
   /* DEV — graphic drop, art + copy */
   .drop{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
   .drop .art{display:flex;align-items:center;justify-content:center;padding:44px;border-right:1px solid var(--rule)}
-  .drop .art img{width:100%;max-width:440px;border:1px solid var(--rule)}
+  /* art cell takes the tee's off-black so the shirt reads edge-to-edge (mirrors the reel bleeding right above);
+     the image's own edges fade into it so there's no seam */
+  .drop .art{background:#131312}
+  .drop .art img{width:100%;max-width:440px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
   .drop .copy{padding:52px 46px;display:flex;flex-direction:column;justify-content:center;gap:16px}
   .drop .copy h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.03em;line-height:.86;font-size:54px}
   .drop .copy p{font-size:16px;line-height:1.6;color:#d4d4d4;max-width:42ch;text-wrap:balance}
@@ -226,7 +229,7 @@
   @media (min-width:769px){
     .gpl{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
     .gpl .stage{order:2;border-right:0;border-left:1px solid var(--rule)}
-    .gpl .copy{order:1}
+    section.gpl>.copy{order:1;display:grid;justify-content:end;justify-items:start;align-content:center} /* text block hugs the reel, like the dev drop's copy hugs its art */
   }
   .gpl .stage{display:block;cursor:pointer;position:relative;aspect-ratio:16/9;background:#050505;border-right:1px solid var(--rule);z-index:1}
   .gpl .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
