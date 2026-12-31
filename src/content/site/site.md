@@ -64,7 +64,7 @@ social:
 # SEO
 seo:
   title: "Third Wave — Making Places Playable"
-  description: "Third Wave makes big-screen, big-group experiences you play with your own phone."
+  description: "Third Wave makes big-screen, big-group experiences you play using your own phone as a controller."
   socialDescription: "Making places playable."
   keywords: "gaming, irl, immersive, multiplayer, theater, third wave"
 ---
