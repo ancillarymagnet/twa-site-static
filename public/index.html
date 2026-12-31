@@ -84,7 +84,7 @@
   @media (max-width:768px){ .what{padding:48px 20px} }
 
   /* SPLITS — copy beside media; stack below 840px */
-  .split{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+  .split{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);overflow-x:clip} /* media start at scale(1.04) before they build in */
   .split>*{flex:1 1 420px;min-width:0}
   .copy{padding:72px 46px;display:flex;flex-direction:column;justify-content:center;gap:18px}
   .big{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.035em;line-height:.9;font-size:56px}
