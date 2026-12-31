@@ -36,7 +36,7 @@ focuses the email field.
 
 **Dropped from today's page:** the "what we do" headline under the ticker (section 4 replaces it),
 the YouTube reel grid (the footer links YouTube, section 4 links the playtest), and the
-developer "drop" section (now a door).
+developer "drop" section (now the For developers card).
 
 ## Responsive (as in the mock)
 
