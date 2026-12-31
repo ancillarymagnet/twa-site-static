@@ -22,6 +22,8 @@ Up to 100 people share one big screen in a theater, bar or venue, and each plays
 
 ## Optional
 
+- [FAQ](https://thirdwave.fun/faq/): What to bring, whether you need the app, where to play, age (13+), venues and developers.
+
 - [Jobs](https://thirdwave.fun/jobs/)
 - [Support](https://thirdwave.fun/support/)
 - [Privacy Policy](https://thirdwave.fun/privacy/)
