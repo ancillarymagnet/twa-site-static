@@ -1,0 +1,29 @@
+# Third Wave
+
+> Third Wave makes big-screen, big-group experiences using players' phones as controllers. Making places playable.
+
+Up to 100 people share one big screen in a theater, bar or venue, and each plays on their own phone. Third Wave makes the games, licenses the platform to venues, and runs a developer beta for studios building location-based, phone-as-controller experiences. Est. 2024, Culver City.
+
+## Now playing
+
+- [Gary's Party Line](https://thirdwave.fun/garys-party-line/): An outrageous collaborative/competitive party game for 2–50 players. Three courses built on a team drawing mechanic, plus mini-games with driving and tower-building. Every player leaves with personalized clips, stills, achievements and awards.
+
+## For players
+
+- [Get invited](https://thirdwave.fun/#signup): Get notified when Third Wave is playtesting and when Third Wave experiences open near you.
+
+## For venues
+
+- [Platform licensing](https://thirdwave.fun/platform/): License the Third Wave platform for your venue. Guests' phones become controllers for one collective experience, with no hardware to manage.
+
+## For developers
+
+- [Developer beta](https://thirdwave.fun/dev/): The Third Wave dev kit is in closed beta. Request access to build location-based, phone-as-controller experiences on the platform.
+
+## Optional
+
+- [Jobs](https://thirdwave.fun/jobs/)
+- [Support](https://thirdwave.fun/support/)
+- [Privacy Policy](https://thirdwave.fun/privacy/)
+- [Playtest video: Zerospace Brooklyn](https://www.youtube.com/watch?v=4BrnQCr9uxg)
+- [YouTube](https://youtube.com/@thirdwavearcade), [Instagram](https://instagram.com/thirdwavearcade), [TikTok](https://www.tiktok.com/@thirdwavearcade)
