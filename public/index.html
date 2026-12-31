@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (streetwear print register) — based on streetwear-comp.html. Three sections route the
-     three audiences with real shortened subpage copy + links. Cube woven into each plate.
-     Type: Lexend (display) + Schibsted (text). Throwaway exploration. -->
+<!-- HOME (people first) — see docs/superpowers/specs/2026-12-31-homepage-people-first-design.md -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -24,9 +22,11 @@
 <meta name="twitter:image" content="https://thirdwave.fun/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;800&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700;800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root{ --bg:#0a0a0a; --rule:#2a2a2a; --dim:#b3b3b3; --font-display:'Lexend',system-ui,sans-serif; --font-sans:'Schibsted Grotesk',system-ui,sans-serif; }
+  :root{ --bg:#0a0a0a; --rule:#2a2a2a; --dim:#b3b3b3; --body:#d4d4d4; --font-display:'Lexend',system-ui,sans-serif; --font-sans:'Schibsted Grotesk',system-ui,sans-serif;
+         --out:cubic-bezier(.33,1,.68,1); --in:cubic-bezier(.32,0,.67,0); }
   *{margin:0;padding:0;box-sizing:border-box}
   html{background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
@@ -34,130 +34,101 @@
      The only wide element is the ticker .track, already clipped by .ticker{overflow:hidden}. */
   body{font-family:var(--font-sans)}
   a{color:inherit}
-  img{display:block}
+  img,video{display:block}
+  h1,h2,h3{text-wrap:balance}
   .tag{font-family:var(--font-sans);text-transform:uppercase;letter-spacing:.18em;font-weight:600;font-size:11px}
-
-  .wm{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:19px;text-decoration:none}
-
-  /* matched to the live homepage Ticker.astro (tw-scroll 60s, weight 600, 13px, doubled-copy track + sr-only) */
-  .ticker{background:#fff;color:#000;padding:13px 0;overflow:hidden;border-bottom:1px solid var(--rule);display:flex;white-space:nowrap;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  /* iOS text autosizing enlarged the plain ticker text but not the pink span, and flex set the
-     smaller span at the top; text-size-adjust off + baseline alignment keep them one line. */
-  .ticker .track{display:inline-flex;align-items:baseline;flex-shrink:0;will-change:transform;animation:tw-scroll 60s linear infinite}
-  .ticker .track{font-family:var(--font-sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  @keyframes tw-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){ .ticker .track{animation:none} }
 
-  /* HERO — full theater plate, centered chrome (matches original framing) */
-  .hero{position:relative;height:760px;overflow:hidden;border-bottom:1px solid var(--rule)}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-  /* bright cat-screen lives up top; keep it readable. Darken the lower band where the wordmark sits over the crowd. */
+  .btn{display:inline-block;align-self:flex-start;border:1px solid #fff;color:#fff;padding:12px 18px;text-decoration:none;width:max-content;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s ease,color .2s ease}
+  .btn:hover{background:#fff;color:var(--bg)}
+  @media (pointer:coarse),(max-width:600px){ .btn{padding:15px 20px} }
+  /* kicker: black text on a white knockout box, everywhere */
+  .kick,.door p.kick{align-self:flex-start;width:max-content;background:#fff;color:#000;padding:4px 8px;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;line-height:1.4}
+
+  /* HERO — full theater plate (unchanged from the previous homepage) */
+  .hero{position:relative;height:620px;overflow:hidden;border-bottom:1px solid var(--rule)}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   .hero .scrim{position:absolute;inset:0;background:radial-gradient(64% 42% at 50% 74%, rgba(6,6,6,.78), transparent 72%), linear-gradient(180deg,rgba(6,6,6,.48) 0%,transparent 20%,transparent 42%,rgba(6,6,6,.5) 60%,rgba(6,6,6,.95) 100%)}
   .hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 34px}
   .hero .top{display:flex;justify-content:space-between;align-items:flex-start}
-  .hero .top .wm{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:20px;text-decoration:none}
-  .hero .top .meta{text-align:right;color:#d4d4d4}
-  .hero .top .meta div{margin-bottom:3px}
+  .hero .wm{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;font-size:20px;text-decoration:none}
+  .hero .meta{text-align:right;color:#d4d4d4}
+  .hero .meta div{margin-bottom:3px}
   .hero .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:12px;padding-bottom:40px}
-  .hero .mid h1{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.04em;line-height:.82;font-size:clamp(64px,9vw,124px);text-shadow:0 2px 30px rgba(0,0,0,.65),0 0 8px rgba(0,0,0,.5)}
-  .hero .mid p{font-size:18px;color:#f2f2f2;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+  .hero h1{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.04em;line-height:.82;font-size:clamp(64px,9vw,124px);text-shadow:0 2px 30px rgba(0,0,0,.65),0 0 8px rgba(0,0,0,.5)}
+  .hero .mid p{color:#f2f2f2;text-shadow:0 1px 14px rgba(0,0,0,.7)}
   .hero .bottom{display:flex;justify-content:flex-end;align-items:flex-end}
-  .hero .pill{display:flex;align-items:center;gap:8px}
-  .hero .dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.7)}
-  .btn{display:inline-block;border:1px solid #fff;color:#fff;padding:12px 18px;text-decoration:none;width:max-content;transition:background .2s ease,color .2s ease}
-  .btn:hover{background:#fff;color:var(--bg)}
+  .hero .btn{align-self:auto}
 
-  /* WHAT — one-line statement of what Third Wave is, right under the hero/ticker; words build in/out on scroll */
-  .what{border-bottom:1px solid var(--rule);padding:72px 30px;display:flex;justify-content:center;text-align:center}
-  .what h2{font-family:var(--font-display);font-weight:700;letter-spacing:-0.025em;line-height:1.08;font-size:clamp(28px,3.6vw,48px);max-width:24ch;text-wrap:balance}
-  .what h2 .w{display:inline-block}
-  @media (prefers-reduced-motion: no-preference){
-    .what h2 .w{transition:opacity 520ms cubic-bezier(.33,1,.68,1),transform 520ms cubic-bezier(.33,1,.68,1),filter 520ms cubic-bezier(.33,1,.68,1);transition-delay:calc(45ms * var(--w,0))}
-    .what.away h2 .w{opacity:0;transform:translateY(.4em);filter:blur(4px);transition-duration:200ms;transition-timing-function:cubic-bezier(.32,0,.67,0);transition-delay:calc(15ms * var(--w,0))}
-  }
-  @media (max-width:768px){ .what{padding:48px 20px} }
+  /* TICKER — matched to Ticker.astro (tw-scroll 60s, weight 600, 13px, doubled-copy track + sr-only) */
+  .ticker{background:#fff;color:#000;padding:13px 0;overflow:hidden;border-bottom:1px solid var(--rule);display:flex;white-space:nowrap;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .ticker a{color:inherit;text-decoration:none;display:flex;flex-shrink:0}
+  .ticker .track{display:inline-flex;align-items:baseline;flex-shrink:0;will-change:transform;animation:tw-scroll 60s linear infinite;font-family:var(--font-sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ticker .hot{background:#ff3ea5;color:#000;padding:0 6px;margin:0 4px}
+  @keyframes tw-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .ticker .track{animation:none} }
 
-  /* DEV — graphic drop, art + copy */
-  .drop{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
-  .drop .art{display:flex;align-items:center;justify-content:center;padding:44px;border-right:1px solid var(--rule)}
-  /* art cell takes the tee's off-black so the shirt reads edge-to-edge (mirrors the reel bleeding right above);
-     the image's own edges fade into it so there's no seam */
-  .drop .art{background:#131312}
-  .drop .art img{width:100%;max-width:440px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-  .drop .copy{padding:52px 46px;display:flex;flex-direction:column;justify-content:center;gap:16px}
-  .drop .copy h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.03em;line-height:.86;font-size:54px}
-  .drop .copy p{font-size:16px;line-height:1.6;color:#d4d4d4;max-width:42ch;text-wrap:balance}
-  .kick{color:var(--dim)}
-  /* dim bullet separator; .nb keeps a bullet bound to its phrase's first words so they never strand at a line end */
-  .sep{color:#5e5e5e;font-size:.82em;vertical-align:middle}
-  .nb{white-space:nowrap}
-  @media (min-width:769px){ .drop.rev .art{order:2;border-right:0;border-left:1px solid var(--rule)} .drop.rev .copy{order:1} }
+  /* SPLITS — copy beside media; stack below 840px */
+  .split{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+  .split>*{flex:1 1 420px;min-width:0}
+  .copy{padding:72px 46px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .big{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.035em;line-height:.9;font-size:56px}
+  .lede{font-size:18px;line-height:1.6;color:var(--body);max-width:40ch}
+  .people .copy{padding:80px 46px;gap:22px}
+  .people .big{font-size:60px}
+  .people h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;line-height:1.1;font-size:28px}
+  .collage{position:relative;overflow:hidden;min-height:440px}
+  .collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-  /* VENUE — full-width collage ribbon + copy below */
-  .ribbon{border-bottom:1px solid var(--rule)}
-  .ribbon .rimg{width:100%;height:300px;overflow:hidden;border-bottom:1px solid var(--rule)}
-  .ribbon .rimg img{width:100%;height:100%;object-fit:cover}
-  .ribbon .copy{padding:44px 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-  .ribbon .copy h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.035em;line-height:.86;font-size:54px}
-  .ribbon .copy p{font-size:16px;line-height:1.6;color:#d4d4d4;max-width:48ch;text-wrap:balance}
+  .answer .lede{font-size:22px;line-height:1.45;color:#f2f2f2;max-width:34ch}
+  .ko{background:linear-gradient(#fff,#fff) no-repeat 0 0/100% 100%;color:#000;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:440px;border-right:1px solid var(--rule)}
+  .cell{position:relative;overflow:hidden}
+  .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cell .b{opacity:0}
 
-  /* wave band */
-  .band{position:relative;height:200px;overflow:hidden;border-bottom:1px solid var(--rule)}
-  .band img{width:100%;height:100%;object-fit:cover}
-  .band .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-  .band .ov span{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:50px;color:#fff;mix-blend-mode:difference}
+  .nights{padding:96px 30px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+  .nights .big{line-height:.95}
+  .nights p{font-size:18px;line-height:1.6;color:var(--body)}
+  .nights .btn{align-self:center}
 
-  /* JOIN / signup — self-contained email capture (posts to the same endpoint as the OG homepage) */
-  .join{border-bottom:1px solid var(--rule);padding:64px 30px 72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-  .join .kick{color:var(--dim)}
-  .join h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.035em;line-height:.86;font-size:54px}
-  .join p{font-size:16px;line-height:1.6;color:#d4d4d4;max-width:46ch;text-wrap:balance}
-  .join .signup-form{display:flex;flex-direction:column;align-items:center;width:100%;max-width:480px;margin-top:10px}
-  .join .form-group{display:flex;width:100%;border:1px solid var(--rule);transition:border-color .2s ease}
-  .join .form-group:focus-within{border-color:#fff}
-  .join .email-input{flex:1;min-width:0;background:transparent;border:0;padding:16px 18px;color:#fff;font-size:16px;outline:none;font-family:var(--font-sans)}
-  .join .email-input::placeholder{color:#666}
-  .join .email-input[aria-invalid='true']{outline:1px solid #c87a5e;outline-offset:-1px}
-  .join .submit-btn{background:#fff;border:0;color:#000;padding:0 28px;font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:opacity .2s ease;flex-shrink:0}
-  .join .submit-btn:hover{opacity:.85}
-  .join .submit-btn:disabled{cursor:progress;opacity:.7}
-  .join .agree{display:flex;align-items:flex-start;gap:10px;width:100%;margin-top:12px;font-family:var(--font-sans);font-size:13px;line-height:1.45;color:var(--dim);text-align:left;cursor:pointer}
-  .join .agree input{flex-shrink:0;width:16px;height:16px;margin:1px 0 0;accent-color:#fff}
-  .join .agree a{color:#fff;text-decoration:underline;text-underline-offset:2px}
-  .join .form-message{margin-top:12px;font-family:var(--font-sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);min-height:1em}
-  #signup:target .form-group{animation:join-flash 1.4s ease-out 1}
-  @keyframes join-flash{0%,35%{border-color:#fff}100%{border-color:#444}}
-  @media (prefers-reduced-motion: reduce){ #signup:target .form-group{animation:none} }
+  .venue-media{position:relative;display:block;height:460px;border-right:1px solid var(--rule);overflow:hidden}
+  .venue-media img{width:100%;height:100%;object-fit:cover}
+  .venue-media svg{position:absolute;left:50%;top:50%;margin:-38px 0 0 -38px;transition:transform .3s var(--out)}
+  .venue-media:hover svg{transform:scale(1.08)}
+  .venue h2{font-family:var(--font-display);font-weight:700;letter-spacing:-0.025em;line-height:1.08;font-size:40px}
+  .copy.tight{gap:16px}
 
-  /* REEL / YouTube — ported from YouTubeSection.astro (tokens mapped to this page) */
-  .reel{padding:64px 40px 40px;border-top:1px solid var(--rule)}
-  .reel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;gap:16px;max-width:800px;margin-left:auto;margin-right:auto}
-  .reel-cta{font-family:var(--font-sans);font-size:13px;color:#b3b3b3;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:color .2s ease}
-  .reel-cta:hover{color:#fff}
-  .reel-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:800px;margin:0 auto}
-  .reel .tile{aspect-ratio:16/9;background:#0a0a0a;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;padding:0;font-family:inherit;color:inherit}
-  .reel .tile-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .2s ease,transform .4s ease;filter:grayscale(1) brightness(.7) contrast(1.05)}
-  .reel .tile::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);pointer-events:none}
-  .reel .tile:hover .tile-thumb{filter:grayscale(0) brightness(1) contrast(1.05);transform:scale(1.03)}
-  .reel .play{position:relative;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease;background:rgba(0,0,0,.2)}
-  .reel .tile:hover .play{background:#fff;border-color:#fff}
-  .reel .play svg{width:18px;height:18px;fill:#fff;margin-left:3px;transition:fill .2s ease}
-  .reel .tile:hover .play svg{fill:#0a0a0a}
-  .reel .meta{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;font-family:var(--font-sans);font-size:11px;color:#fff;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-  .reel .tile.is-playing .play,.reel .tile.is-playing .meta,.reel .tile.is-playing .tile-thumb{display:none}
-  .reel .tile.is-playing::after{display:none}
-  .reel .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  @media (max-width:820px){
-    .reel{padding:32px 22px}
-    .reel-grid{grid-template-columns:1fr;gap:10px}
-    .reel-cta{font-size:9px;letter-spacing:.13em}
-    .reel .play{width:42px;height:42px}
-    .reel .play svg{width:14px;height:14px;margin-left:2px}
-  }
+  .gpl .big{letter-spacing:-0.03em;line-height:.86;font-size:60px}
+  .gpl video{width:100%;height:460px;object-fit:cover;border-left:1px solid var(--rule);background:#050505}
 
+  /* AUDIENCE CARDS — 4-up, 2x2 under 1100px, 1-up under 600px; hairlines via the 1px gap */
+  .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+  .door{background:var(--bg);padding:44px 30px;display:flex;flex-direction:column;gap:14px}
+  .door h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;line-height:1.1;font-size:24px}
+  .door p{font-size:15px;line-height:1.55;color:var(--body)}
+  .door .btn{margin-top:auto}
+  @media (max-width:1100px){ .doors{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .doors{grid-template-columns:minmax(0,1fr)} }
+
+  /* signup form (same endpoint and behavior as before), stacked to fit a card */
+  .signup-form{display:flex;flex-direction:column;gap:8px;margin-top:auto;width:100%}
+  .email-input{width:100%;background:transparent;border:1px solid var(--rule);padding:14px 14px;color:#fff;font-size:16px;outline:none;font-family:var(--font-sans);border-radius:0;transition:border-color .2s ease}
+  .email-input:focus{border-color:#fff}
+  .email-input::placeholder{color:#666}
+  .email-input[aria-invalid='true']{outline:1px solid #c87a5e;outline-offset:-1px}
+  .submit-btn{background:#fff;border:0;color:#000;padding:15px 18px;font-family:var(--font-sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:opacity .2s ease;border-radius:0}
+  .submit-btn:hover{opacity:.85}
+  .submit-btn:disabled{cursor:progress;opacity:.7}
+  .agree{display:flex;align-items:flex-start;gap:10px;margin-top:4px;font-size:12px;line-height:1.45;color:var(--dim);cursor:pointer}
+  .agree input{flex-shrink:0;width:16px;height:16px;margin:1px 0 0;accent-color:#fff}
+  .agree a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+  .form-message{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);min-height:1em}
+  .signup-form.flash .email-input{animation:join-flash 1.4s ease-out 1}
+  @keyframes join-flash{0%,35%{border-color:#fff}100%{border-color:var(--rule)}}
+
+  /* FOOTER — unchanged from the previous homepage, plus TikTok */
   footer{display:flex;justify-content:space-between;align-items:flex-end;padding:28px 30px;color:var(--dim);font-size:14px}
-  /* social links matched to the homepage Footer.astro: separate hoverable links, gap, color transition */
   .foot-left{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
   .footmark{width:84px;height:auto;display:block}
   .social{display:flex;gap:20px;font-family:var(--font-sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
@@ -168,124 +139,86 @@
   .foot-privacy:hover{color:#b3b3b3}
   .foot-choices{display:inline-flex;align-items:center;gap:6px}
   .foot-ccpa{flex-shrink:0}
+  @media (pointer:coarse),(max-width:600px){ .social a,.foot-privacy{display:inline-block;padding:15px 0} .foot-choices{display:inline-flex} .foot-legal,.social{row-gap:0} }
 
-  @media (max-width: 768px){
-    /* Size the hero from viewport WIDTH (vw), not height — width never changes when a browser
-       collapses its address bar, so there's no resize/jump on scroll in ANY iOS browser
-       (Safari/Chrome were fixed by svh, but Firefox iOS still resized with svh/dvh). */
+  /* STACKED (below 840px): copy above the triptych so two pictures never sit back to back */
+  @media (max-width:839px){
+    .answer>.tri{order:2;border-right:0}
+    .answer>.copy{order:1}
+    .venue-media{border-right:0}
+    .gpl video{border-left:0;border-top:1px solid var(--rule)}
+  }
+  @media (min-width:601px) and (max-width:1039px){ .nights .big{font-size:5.4vw} }
+
+  /* PHONES — hero sized from viewport WIDTH, not height: width never changes when a browser
+     collapses its address bar, so no jump on scroll in any iOS browser (Firefox iOS resizes with svh/dvh). */
+  @media (max-width:768px){
     .hero{height:150vw;min-height:520px;max-height:700px}
     .hero .ov{padding:14px 16px}
-    .hero .top .wm{font-size:14px}
-    .hero .top .meta{display:none}
-    .hero .bottom{gap:10px}
-    .hero .pill .dot{flex-shrink:0}
+    .hero .wm{font-size:14px}
+    .hero .meta{display:none}
     .hero .mid{gap:8px;padding:0 14px 30px}
-    .hero .mid h1{font-size:clamp(48px,15vw,84px)}
+    .hero h1{font-size:clamp(48px,15vw,84px)}
     .hero .mid p{font-size:12px}
-    .hero .bottom{flex-wrap:wrap;gap:10px;justify-content:center}
-    .hero .pill{display:none}        /* drop SIGNUPS OPEN on mobile; center the lone CTA */
-    .hero .btn{font-size:10px;padding:9px 12px;letter-spacing:.12em}
+    .hero .bottom{justify-content:center}
     .ticker{padding:11px 0}
-    .ticker .track{font-size:13px;letter-spacing:.13em;animation-duration:40s}
-
-    .drop{grid-template-columns:1fr}
-    .drop .art{border-right:0;border-bottom:1px solid var(--rule);padding:28px 28px 30px}
-    .drop .art img{max-width:300px}
-    .drop .copy{padding:30px 22px 36px;gap:13px;align-items:center;text-align:center}
-    .drop .copy h2{font-size:clamp(34px,11vw,44px)}
-    .drop .copy p{font-size:15px}
-
-    .ribbon .rimg{height:200px}
-    .ribbon .copy{padding:30px 22px 36px;gap:13px}
-    .ribbon .copy h2{font-size:clamp(34px,11vw,44px)}
-    .ribbon .copy p{font-size:15px}
-
-    .band{height:150px}
-    .band .ov span{font-size:clamp(26px,8vw,36px)}
-
-    .join{padding:48px 22px 56px;gap:13px}
-    .join h2{font-size:clamp(34px,11vw,44px)}
-    .join p{font-size:15px}
-    .join .form-group{flex-direction:column;border:0;gap:8px}
-    .join .email-input{border:1px solid var(--rule)}
-    .join .email-input:focus{border-color:#fff}
-    .join .submit-btn{width:100%;padding:16px}
-
+    .ticker .track{letter-spacing:.13em;animation-duration:40s}
     footer{flex-direction:column;align-items:center;text-align:center;gap:16px;padding:28px 22px;font-size:13px}
     .foot-left{align-items:center;gap:14px}
+    .foot-legal{justify-content:center}
     .social{gap:16px;font-size:11px;letter-spacing:.13em}
   }
+  @media (max-width:600px){
+    .copy,.people .copy{padding:48px 22px}
+    .big,.people .big,.gpl .big{font-size:clamp(30px,9.4vw,44px);hyphens:none}
+    .people h3{font-size:22px}
+    .answer .lede{font-size:20px}
+    .lede,.nights p{font-size:16px}
+    .venue h2{font-size:clamp(28px,8vw,34px)}
+    .nights{padding:72px 22px}
+    .collage{min-height:300px}
+    .tri{height:300px}
+    .venue-media{height:240px}
+    .gpl video{height:260px}
+    .door{padding:40px 22px}
+  }
 
-  /* NOW PLAYING — Gary's Party Line. A ticker item
-     and the .gpl drop below the ticker whose art side is a 4-scene reel.
-     Motion: the copy rises in when scrolled to and sinks out when scrolled away; each reel scene
-     builds in (ease out, staggered) and builds off (ease in); cards fan in and fold out. */
-  .ticker a{color:inherit;text-decoration:none;display:flex;flex-shrink:0}
-  .ticker .hot{background:#ff3ea5;color:#000;padding:0 6px;margin:0 4px}
-  .gpl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
-  .gpl .stage,.gpl .copy{min-width:0}
-  .gpl{overflow-x:clip} /* the fan scene spills past the reel; keep it from widening the page */
-  /* desktop: copy left, reel right — mirrors the developer drop below (art left, copy right) */
-  @media (min-width:769px){
-    .gpl{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-    /* reel centers vertically when the copy column is taller (narrow desktop), like the dev art does;
-       the divider lives on the copy so it still runs full height */
-    .gpl .stage{order:2;border-right:0;align-self:center}
-    section.gpl>.copy{order:1;border-right:1px solid var(--rule);display:grid;justify-content:end;justify-items:start;align-content:center} /* text block hugs the reel, like the dev drop's copy hugs its art */
-  }
-  .gpl .stage{display:block;cursor:pointer;position:relative;aspect-ratio:16/9;background:#050505;border-right:1px solid var(--rule);z-index:1}
-  .gpl .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
-  .gpl .scene.on,.gpl .scene.leaving{visibility:visible}
-  .gpl .scene video{display:block}
-  .gpl .full>video{width:100%;height:100%;object-fit:cover}
-  .gpl .fanscene{overflow:visible;background:radial-gradient(ellipse at 45% 60%,#2a1022 0%,#050505 70%)}
-  .gpl .fan{position:absolute;inset:0}
-  .gpl .fan>*{position:absolute;top:50%;width:30%;transform:translateY(-52%);border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.6);transform-origin:50% 110%}
-  .gpl .fan video{width:25%;aspect-ratio:9/16;height:auto;left:37.5%;z-index:6;translate:0 -2%}
-  /* Scene 4: phones in hands. Three portrait panels fill the 16:9 stage; each visit shows the
-     other triptych (data-set flips in the reel script). */
-  .gpl .phonescene .trip{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;visibility:hidden}
-  .gpl .phonescene[data-set="0"] .trip:nth-child(1),.gpl .phonescene[data-set="1"] .trip:nth-child(2){visibility:inherit}
-  .gpl .phonescene img{width:100%;height:100%;object-fit:cover;display:block}
-  .gpl .ticks{position:absolute;top:12px;right:14px;display:flex;gap:6px;z-index:3}
-  .gpl .ticks i{width:18px;height:3px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
-  .gpl .ticks i.on::after{content:"";position:absolute;inset:0;background:#ff3ea5;transform-origin:left;animation:np-tick var(--dur,6s) linear both}
-  @keyframes np-tick{from{transform:scaleX(0)}}
-  .gpl .copy{position:relative;z-index:2;padding:52px 46px;display:flex;flex-direction:column;justify-content:center;gap:16px}
-  .gpl .copy h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.03em;line-height:.86;font-size:54px}
-  .gpl .copy p{font-size:16px;line-height:1.6;color:#d4d4d4;max-width:40ch;text-wrap:balance}
+  /* MOTION — every element builds in when its section scrolls into view and builds off when it
+     leaves (.in toggles on the section). Gated on .js so nothing hides without the script, and
+     on no-preference so reduced motion shows everything at rest. */
   @media (prefers-reduced-motion: no-preference){
-    .gpl .copy>*{transition:opacity 480ms cubic-bezier(.33,1,.68,1),transform 480ms cubic-bezier(.33,1,.68,1);transition-delay:calc(80ms * var(--i,0))}
-    .gpl.away .copy>*{opacity:0;transform:translateY(16px);transition:opacity 220ms cubic-bezier(.32,0,.67,0),transform 220ms cubic-bezier(.32,0,.67,0)}
-    .gpl .scene.on>video{animation:np-in 560ms cubic-bezier(.33,1,.68,1) both;animation-delay:calc(90ms * var(--c,0))}
-    .gpl .scene.leaving>video{animation:np-out 320ms cubic-bezier(.32,0,.67,0) both;animation-delay:calc(50ms * var(--c,0))}
-    .gpl .scene.on .fan>*{animation:np-fan-in 620ms cubic-bezier(.33,1,.68,1) both;animation-delay:calc(60ms + 90ms * var(--k))}
-    .gpl .scene.leaving .fan>*{animation:np-fan-out 300ms cubic-bezier(.32,0,.67,0) both;animation-delay:calc(40ms * (4 - var(--k)))}
-    .gpl .scene.on .trip>img{animation:np-phone-in 560ms cubic-bezier(.33,1,.68,1) both;animation-delay:calc(60ms + 110ms * var(--k))}
-    .gpl .scene.leaving .trip>img{animation:np-phone-out 280ms cubic-bezier(.32,0,.67,0) both;animation-delay:calc(45ms * (2 - var(--k)))}
+    .js [data-b]{transition:opacity 200ms var(--in),transform 200ms var(--in),clip-path 200ms var(--in);opacity:0;transform:translateY(10px)}
+    .js .in [data-b]{opacity:1;transform:none;transition-duration:var(--t,420ms);transition-timing-function:var(--out);transition-delay:var(--d,0ms)}
+    .js [data-b="media"]{transform:scale(1.04)}
+    .js .in [data-b="media"]{--t:700ms}
+    .js [data-b="kick"]{opacity:1;transform:none;clip-path:inset(0 100% 0 0)}
+    .js .in [data-b="kick"]{clip-path:inset(0 0 0 0);--t:320ms}
+    .js [data-b="hero"]{transform:translateY(16px)}
+    .js .in [data-b="hero"]{--t:520ms}
+    /* headlines build word by word */
+    .js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity 200ms var(--in),transform 200ms var(--in);transition-delay:calc(30ms * (var(--n) - var(--w)))}
+    .js .in [data-words] .w{opacity:1;transform:none;transition:opacity 480ms var(--out),transform 480ms var(--out);transition-delay:calc(var(--d,0ms) + 60ms * var(--w))}
+    /* the knockout phrase wipes its white box in after the sentence lands */
+    .js .ko{background-size:0% 100%;color:#f2f2f2;transition:background-size 200ms var(--in),color 200ms var(--in)}
+    .js .in .ko{background-size:100% 100%;color:#000;transition:background-size 360ms var(--out) 520ms,color 200ms var(--out) 600ms}
+    /* triptych: columns rise 140ms apart, then each cell trades its two stills every 8s */
+    .js .tri .cell{opacity:0;transform:translateY(28px);transition:opacity 240ms var(--in),transform 240ms var(--in)}
+    .js .in .tri .cell{opacity:1;transform:none;transition:opacity 560ms var(--out),transform 560ms var(--out);transition-delay:calc(140ms * var(--k))}
+    .cell .a,.cell .b{animation:swap 8s var(--out) infinite both;animation-play-state:paused}
+    .in .cell .a,.in .cell .b{animation-play-state:running}
+    .cell .a{animation-delay:calc(var(--k) * 140ms - 4s)}
+    .cell .b{animation-delay:calc(var(--k) * 140ms)}
+    @keyframes swap{0%,38%{opacity:0;transform:translateY(28px)}50%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
   }
-  @keyframes np-in{from{opacity:0;transform:scale(1.04) translateY(10px)}}
-  @keyframes np-out{to{opacity:0;transform:scale(.97) translateY(-8px)}}
-  @keyframes np-fan-in{from{opacity:0;translate:0 40px;rotate:0deg}}
-  @keyframes np-fan-out{to{opacity:0;translate:0 24px;rotate:0deg}}
-  @keyframes np-phone-in{from{opacity:0;transform:translateY(32px) scale(1.03)}}
-  @keyframes np-phone-out{to{opacity:0;transform:translateY(18px)}}
-  @media (max-width:768px){
-    .gpl .fanscene{overflow:hidden}
-    .gpl{grid-template-columns:1fr}
-    .gpl .stage{border-right:0;border-bottom:1px solid var(--rule)}
-    .gpl .copy{padding:30px 22px 36px;gap:13px;align-items:center;text-align:center}
-    .gpl .copy h2{font-size:clamp(34px,11vw,44px)}
-    .gpl .copy p{font-size:15px}
-  }
+  @media (prefers-reduced-motion: reduce){ .cell .b{display:none} }
 </style>
 <!-- Analytics: GA4 + Meta Pixel, geo-gated consent (see /tw-analytics.js) -->
 <script src="/tw-analytics.js" defer></script>
 </head>
 <body>
   <main>
-  <!-- PLAYERS / HERO -->
-  <section class="hero">
+  <!-- HERO -->
+  <section class="hero b-sec">
     <img src="gen/hero-final.jpg" fetchpriority="high" decoding="async" alt="An intimate cinema of people playing with their phones as controllers in varied ways — filming, texting, aiming, tilting — facing a six-panel screen of deadpan low-poly 3D cats living absurd celebrity lives: a smoothie bar, a talk-show set, an LA freeway chase, a hotel pool, a mansion, and the Third Wave wave-cube logo">
     <div class="scrim"></div>
     <div class="ov">
@@ -294,137 +227,119 @@
         <div class="meta tag"><div>Shared-Screen Multiplayer</div><div>Est. 2024 · Culver City</div></div>
       </div>
       <div class="mid">
-        <h1>Third<br>Wave</h1>
-        <p class="tag" style="letter-spacing:.16em">Making places playable</p>
+        <h1 data-b="hero">Third<br>Wave</h1>
+        <p class="tag" data-b="hero" style="letter-spacing:.16em;--d:90ms">Making places playable</p>
       </div>
       <div class="bottom">
-        <a class="btn tag" href="#signup">Get Invited</a>
+        <a class="btn" href="#signup" data-b="hero" style="--d:180ms">Get invited</a>
       </div>
     </div>
   </section>
-  <div class="ticker"><a href="/garys-party-line"><span class="track" aria-hidden="true">A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE ↗</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · </span><span class="sr-only">Now playing: Gary's Party Line. A new medium · 100 players · one screen · not a game, not a movie · bring your phone · IRL 4 ever</span></a></div>
+  <div class="ticker"><a href="/garys-party-line/"><span class="track" aria-hidden="true">A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · <span class="hot">NOW PLAYING: GARY'S PARTY LINE</span> · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · </span><span class="sr-only">Now playing: Gary's Party Line. A new medium · 100 players · one screen · not a game, not a movie · bring your phone · IRL 4 ever</span></a></div>
 
-  <!-- WHAT WE DO -->
-  <section class="what">
-    <h2>Third Wave makes big-screen, big-group games using players’ phones as controllers.</h2>
+  <!-- PEOPLE FIRST -->
+  <section class="split people b-sec">
+    <div class="copy">
+      <h2 class="big" data-words>People have more fun together.</h2>
+      <h3 data-b style="--d:360ms">So why are we all at home scrolling?</h3>
+      <a class="btn" href="#signup" data-b style="--d:480ms">Join the party</a>
+    </div>
+    <div class="collage" data-b="media"><img src="gen/collage-phone-crop-261221v01.jpg" loading="lazy" decoding="async" alt="Black-and-white collage detail: a hand holding a brick phone, eyes, and an IRL tag"></div>
   </section>
 
-  <!-- NOW PLAYING / Gary's Party Line (art side: a 4-scene reel, see the script at the end) -->
-  <section class="gpl" id="gpl">
-    <a class="stage" href="/garys-party-line" aria-label="See Gary's Party Line">
-      <div class="ticks" aria-hidden="true"></div>
-      <div class="scene full"><video data-src="/gpl/gpl-wide-cuts-261112v04.mp4" poster="/gpl/gpl-wide-cuts-261112v04.webp" muted loop playsinline aria-hidden="true"></video></div>
-      <div class="scene full"><video data-src="/gpl/gpl-home-cuts-261112v02.mp4" poster="/gpl/gpl-home-cuts-261112v02.webp" muted loop playsinline aria-hidden="true"></video></div>
-      <div class="scene fanscene">
-        <div class="fan">
-          <img src="/gpl/gpl-award-closer-261111v01.webp" alt="" loading="lazy" style="left:-3%; rotate:-14deg; --k:0">
-          <img src="/gpl/gpl-award-stork-261111v01.webp" alt="" loading="lazy" style="left:14%; rotate:-7deg; --k:1">
-          <img src="/gpl/gpl-award-longest-261111v01.webp" alt="" loading="lazy" style="right:14%; rotate:7deg; --k:3">
-          <img src="/gpl/gpl-award-witness-261112v02.webp" alt="" loading="lazy" style="right:-3%; rotate:14deg; --k:2">
-          <video data-src="/gpl/gpl-match-clip-3-261111v02.mp4" poster="/gpl/gpl-match-clip-3-261111v02.webp" muted loop playsinline aria-hidden="true" style="--k:4"></video>
-        </div>
+  <!-- THE ANSWER -->
+  <section class="split answer b-sec">
+    <div class="tri">
+      <div class="cell" style="--k:0">
+        <img class="a" src="gpl/gpl-phone-draw-261112v01.webp" loading="lazy" decoding="async" alt="A player drawing a line on the Gary's Party Line phone controller">
+        <img class="b" src="gpl/gpl-phone-choice-words-261112v01.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
       </div>
-      <div class="scene phonescene" data-set="1" data-dur="3000">
-        <div class="trip">
-          <img src="/gpl/gpl-phone-draw-261112v01.webp" alt="" loading="lazy" style="--k:0">
-          <img src="/gpl/gpl-phone-gary-261112v01.webp" alt="" loading="lazy" style="--k:1">
-          <img src="/gpl/gpl-phone-takeaways-261112v01.webp" alt="" loading="lazy" style="--k:2">
-        </div>
-        <div class="trip">
-          <img src="/gpl/gpl-phone-driving-school-261112v01.webp" alt="" loading="lazy" style="--k:0">
-          <img src="/gpl/gpl-phone-choice-words-261112v01.webp" alt="" loading="lazy" style="--k:1">
-          <img src="/gpl/gpl-phone-team-reveal-261112v01.webp" alt="" loading="lazy" style="--k:2">
-        </div>
+      <div class="cell" style="--k:1">
+        <img class="a" src="gpl/gpl-phone-gary-261112v01.webp" loading="lazy" decoding="async" alt="A player's hands holding a phone running the Gary's Party Line controller">
+        <img class="b" src="gpl/gpl-phone-driving-school-261112v01.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
       </div>
+      <div class="cell" style="--k:2">
+        <img class="a" src="gpl/gpl-phone-takeaways-261112v01.webp" loading="lazy" decoding="async" alt="A player scrolling their personalized takeaways after the game">
+        <img class="b" src="gpl/gpl-phone-team-reveal-261112v01.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <div class="copy">
+      <h2 class="big" data-words>Take your<br>phone out.</h2>
+      <p class="lede" data-b style="--d:240ms">Third Wave makes big-screen, big-group games <span class="ko">using players' phones as controllers</span>.</p>
+      <a class="btn" href="https://www.youtube.com/watch?v=4BrnQCr9uxg" target="_blank" rel="noopener noreferrer" data-b style="--d:360ms">Watch the playtest&#xA0;&#x2197;&#xFE0E;</a>
+    </div>
+  </section>
+
+  <!-- NIGHTS -->
+  <section class="nights b-sec">
+    <h2 class="big" data-words>Dance parties.<br>Hidden-role mysteries.<br>Long-running battle epics.</h2>
+    <p data-b style="--d:420ms">A new medium,<br>a new way to play,<br>a thousand reasons to leave the house.</p>
+    <a class="btn" href="/garys-party-line/" data-b style="--d:540ms">See what's playing</a>
+  </section>
+
+  <!-- FOR VENUES -->
+  <section class="split venue b-sec">
+    <a class="venue-media" href="https://www.youtube.com/watch?v=4BrnQCr9uxg" target="_blank" rel="noopener noreferrer" aria-label="Play the Third Wave playtest at Zerospace Brooklyn on YouTube" data-b="media">
+      <img src="gen/zerospace-playtest-261231v01.jpg" loading="lazy" decoding="async" alt="">
+      <svg aria-hidden="true" width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="rgba(0,0,0,0.35)" stroke="#fff" stroke-width="2"/><path d="M31 25 L53 38 L31 51 Z" fill="#fff"/></svg>
     </a>
-    <div class="copy">
-      <div class="kick tag" style="--i:0">Now Playing</div>
-      <h2 style="--i:1">Gary's<br>Party Line</h2>
-      <p style="--i:2">An outrageous collaborative/competitive party game for up to 50&nbsp;players <span class="nb"><span class="sep">•</span>&nbsp;Draw&nbsp;lines,</span> drive karts, drop&nbsp;words <span class="nb"><span class="sep">•</span>&nbsp;Leave&nbsp;with</span> personalized clips and&nbsp;awards</p>
-      <a class="btn tag" href="/garys-party-line" style="--i:3">See the game</a>
+    <div class="copy tight">
+      <p class="kick" data-b="kick">For venues</p>
+      <h2 data-words style="--d:120ms">A streaming box in your venue, like a Roku for group games.</h2>
+      <p class="lede" data-b style="--d:420ms">Schedule shows → sell tickets → crowds go crazy → they come back with friends.</p>
+      <a class="btn" href="/platform" data-b style="--d:540ms">Talk to us</a>
     </div>
   </section>
 
-  <!-- DEVELOPERS -->
-  <section class="drop">
-    <div class="art"><picture>
-      <source media="(max-width:768px)" srcset="gen/final-dev-crowdwork-mobile.jpg">
-      <img src="gen/final-dev-crowdwork.jpg" loading="lazy" decoding="async" alt="Third Wave data-dissolution graphic">
-    </picture></div>
-    <div class="copy">
-      <div class="kick tag">For Developers</div>
-      <h2>Build on<br>Third Wave</h2>
-      <p>Build location-based, phone-as-controller experiences <span class="nb"><span class="sep">•</span>&nbsp;Blow&nbsp;some</span> wigs back in a new&nbsp;medium <span class="nb"><span class="sep">•</span>&nbsp;Distribute&nbsp;through</span> the Third&nbsp;Wave&nbsp;platform</p>
-      <a class="btn tag" href="/dev">Request Dev Kit Access</a>
+  <!-- NOW PLAYING: Gary's Party Line -->
+  <section class="split gpl b-sec" id="gpl">
+    <div class="copy tight">
+      <p class="kick" data-b="kick">Now playing</p>
+      <h2 class="big" data-words style="--d:120ms">Gary's<br>Party Line</h2>
+      <p class="lede" data-b style="--d:300ms">An outrageous collaborative/competitive party game for up to 50&nbsp;players.</p>
+      <a class="btn" href="/garys-party-line/" data-b style="--d:420ms">See the game</a>
     </div>
+    <video data-src="gpl/gpl-mechanics-notag-261221v01.mp4" poster="gpl/gpl-mechanics-notag-poster-261221v01.jpg" muted loop playsinline preload="none" aria-label="Gary's Party Line gameplay: teams draw lines to steer balls into goals" data-b="media"></video>
   </section>
 
-  <!-- VENUES -->
-  <section class="ribbon">
-    <div class="rimg"><img src="gen/final-collage.jpg" loading="lazy" decoding="async" alt="Third Wave zine collage — IRL"></div>
-    <div class="copy">
-      <div class="kick tag">For Venues</div>
-      <h2>Your space, playable</h2>
-      <p>License the platform <span class="nb"><span class="sep">•</span>&nbsp;Any&nbsp;room</span> can be a venue for shared&nbsp;play <span class="nb"><span class="sep">•</span>&nbsp;Guests&nbsp;use</span> their own&nbsp;phones <span class="nb"><span class="sep">•</span>&nbsp;No&nbsp;hardware</span> graveyard, SDKs for all&nbsp;engines</p>
-      <a class="btn tag" href="/platform">Talk to Us</a>
-    </div>
-  </section>
-
-  <!-- WAVE BAND -->
-  <div class="band">
-    <img src="gen/p5-wave.jpg" loading="lazy" decoding="async" alt="">
-    <div class="ov"><span>A New Medium</span></div>
-  </div>
-
-  <!-- JOIN / signup -->
-  <section class="join">
-    <div class="kick tag">For Players</div>
-    <h2>Get invited</h2>
-    <p>Be first to hear about playtests, shows, and where to play&nbsp;next <span class="nb"><span class="sep">•</span>&nbsp;No&nbsp;spam</span></p>
-    <form class="signup-form" id="signup">
-      <div class="form-group">
+  <!-- AUDIENCE CARDS -->
+  <section class="doors b-sec" id="doors">
+    <div class="door" data-b style="--d:0ms">
+      <p class="kick">For players</p>
+      <h3>Get invited</h3>
+      <p>Get notified when we're playtesting and when Third Wave experiences open near you.</p>
+      <form class="signup-form" id="signup">
         <input type="email" placeholder="you@example.com" required class="email-input" id="email-input" aria-describedby="form-message" aria-label="Email address" />
-        <button type="submit" class="submit-btn" id="submit-btn">Get Invited</button>
-      </div>
-      <label class="agree"><input type="checkbox" id="agree-input" required /><span>I agree to the <a href="/privacy">Privacy Policy</a>. We&rsquo;ll never sell or share your e-mail address.</span></label>
-      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <!-- REEL / YouTube — ported verbatim from archived home (YouTubeSection.astro) -->
-  <section class="reel">
-    <div class="reel-head">
-      <span></span>
-      <a class="reel-cta" href="https://youtube.com/@thirdwavearcade" target="_blank" rel="noopener noreferrer">&#x2197;&#xFE0E;&#xA0;More on YouTube</a>
+        <button type="submit" class="submit-btn" id="submit-btn">Get invited</button>
+        <label class="agree"><input type="checkbox" id="agree-input" required /><span>I agree to the <a href="/privacy">Privacy Policy</a>. We&rsquo;ll never sell or share your e-mail address.</span></label>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <div class="reel-grid">
-      <button type="button" class="tile" data-video-id="4BrnQCr9uxg" data-video-title="THIRD WAVE PLAYTEST @ ZEROSPACE BROOKLYN 02.26.26" aria-label="Play: THIRD WAVE PLAYTEST @ ZEROSPACE BROOKLYN 02.26.26">
-        <img class="tile-thumb" src="https://img.youtube.com/vi/4BrnQCr9uxg/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/4BrnQCr9uxg/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      </button>
-      <button type="button" class="tile" data-video-id="5GKXyOgsR9U" data-video-title="Making Games in TouchDesigner?" aria-label="Play: Making Games in TouchDesigner?">
-        <img class="tile-thumb" src="https://img.youtube.com/vi/5GKXyOgsR9U/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/5GKXyOgsR9U/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="meta"><span>2:41</span></span>
-      </button>
-      <button type="button" class="tile" data-video-id="sKWCtp8nlfY" data-video-title="Noah Norman // Gradient Descent @ TouchDesigner Philly Meetup" aria-label="Play: Noah Norman // Gradient Descent @ TouchDesigner Philly Meetup">
-        <img class="tile-thumb" src="https://img.youtube.com/vi/sKWCtp8nlfY/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/sKWCtp8nlfY/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="meta"><span>3:18</span></span>
-      </button>
-      <button type="button" class="tile" data-video-id="nQT7EhYCVg0" data-video-title="How I Build TouchDesigner Apps in 2025" aria-label="Play: How I Build TouchDesigner Apps in 2025">
-        <img class="tile-thumb" src="https://img.youtube.com/vi/nQT7EhYCVg0/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/nQT7EhYCVg0/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="meta"><span>1:54</span></span>
-      </button>
+    <div class="door" data-b style="--d:80ms">
+      <p class="kick">For venues</p>
+      <h3>Your space, playable</h3>
+      <p>License the platform. Any space can be a venue for shared play. Guests use their own phones. No hardware graveyard, SDKs for all engines.</p>
+      <a class="btn" href="/platform">Talk to us</a>
+    </div>
+    <div class="door" data-b style="--d:160ms">
+      <p class="kick">For developers</p>
+      <h3>Build on Third Wave</h3>
+      <p>Build location-based, phone-as-controller experiences. Blow some wigs back in a new medium. Distribute through the Third Wave platform.</p>
+      <a class="btn" href="/dev">Request dev kit access</a>
+    </div>
+    <div class="door" data-b style="--d:240ms">
+      <p class="kick">For investors</p>
+      <h3>Back a new medium</h3>
+      <p>Third Wave is building the platform for group play in public spaces. If that's a bet you'd make, let's talk.</p>
+      <a class="btn" href="mailto:investors@thirdwave.fun">Talk to us</a>
     </div>
   </section>
 
   </main>
 
-  <footer>
-    <div class="foot-left">
-      <img class="footmark" src="gen/lockup.jpg" width="84" height="84" alt="Third Wave" />
+  <footer class="b-sec">
+    <div class="foot-left" data-b>
+      <img class="footmark" src="gen/lockup.jpg" width="84" height="84" alt="Third Wave" loading="lazy" />
       <span>A production of Your Free Call Will End Soon, Co.</span>
       <span class="foot-legal">
         <a class="foot-privacy" href="/privacy">Privacy Policy</a>
@@ -433,10 +348,10 @@
         <a class="foot-privacy foot-choices" href="/privacy#your-privacy-choices" data-tw-choices>Your Privacy Choices <svg class="foot-ccpa" viewBox="0 0 30 14" width="26" height="12" aria-hidden="true"><path d="M7.4 12.8h8.1L18.7 1.2H7.4a5.8 5.8 0 0 0 0 11.6z" fill="#fff"/><path d="M22.6 0H7.4a7 7 0 0 0 0 14h15.2a7 7 0 0 0 0-14zM1.2 7a6.2 6.2 0 0 1 6.2-6.2h11.3L15.4 13.2H7.4A6.2 6.2 0 0 1 1.2 7z" fill="#06f"/><path d="M24.4 4l.9.9L23.2 7l2.1 2.1-.9.9-2.1-2.1-2.1 2.1-.9-.9L21.4 7l-2.1-2.1.9-.9 2.1 2.1z" fill="#fff"/><path d="M12.2 4.4l.9.9-4.1 4.1-2.4-2.4.9-.9 1.5 1.5z" fill="#06f"/></svg></a>
       </span>
     </div>
-    <span class="social"><a href="https://youtube.com/@thirdwavearcade" target="_blank" rel="noopener noreferrer">YouTube&#xA0;&#x2197;&#xFE0E;</a><a href="https://instagram.com/thirdwavearcade" target="_blank" rel="noopener noreferrer">Instagram&#xA0;&#x2197;&#xFE0E;</a></span>
+    <span class="social" data-b style="--d:80ms"><a href="https://youtube.com/@thirdwavearcade" target="_blank" rel="noopener noreferrer">YouTube&#xA0;&#x2197;&#xFE0E;</a><a href="https://instagram.com/thirdwavearcade" target="_blank" rel="noopener noreferrer">Instagram&#xA0;&#x2197;&#xFE0E;</a><a href="https://www.tiktok.com/@thirdwavearcade" target="_blank" rel="noopener noreferrer">TikTok&#xA0;&#x2197;&#xFE0E;</a></span>
   </footer>
 
-  <!-- Same form code as the homepage EmailSignup.astro (verbatim) -->
+  <!-- Same form code as EmailSignup.astro (verbatim) -->
   <script>
     const form = document.getElementById('signup');
     const emailInput = document.getElementById('email-input');
@@ -513,90 +428,48 @@
     }
   </script>
 
-  <!-- REEL click-to-play — ported verbatim from YouTubeSection.astro -->
   <script>
-    document.querySelectorAll('.reel .tile[data-video-id]').forEach((tile) => {
-      const thumb = tile.querySelector('.tile-thumb');
-      if (thumb) {
-        thumb.addEventListener('error', () => {
-          const fallback = thumb.dataset.fallback;
-          if (fallback && thumb.src !== fallback) thumb.src = fallback;
-        }, { once: true });
-      }
-      tile.addEventListener('click', () => {
-        if (tile.classList.contains('is-playing')) return;
-        const id = tile.getAttribute('data-video-id');
-        const title = tile.getAttribute('data-video-title') ?? '';
-        if (!id) return;
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-        iframe.title = title;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-        tile.appendChild(iframe);
-        tile.classList.add('is-playing');
-      });
-    });
-  </script>
-
-  <!-- NOW PLAYING reel: loads only the current scene and the next; runs only on screen;
-       reduced motion holds the first scene on its poster. -->
-  <script>
-    (function () {
-      const sec = document.getElementById('gpl');
-      if (!sec) return;
-      const stage = sec.querySelector('.stage');
-      const scenes = [...stage.querySelectorAll('.scene')];
-      const ticks = stage.querySelector('.ticks');
-      scenes.forEach(() => ticks.appendChild(document.createElement('i')));
-      const DUR = 6000, dur = (n) => +scenes[n].dataset.dur || DUR;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const load = (s) => s.querySelectorAll('video[data-src]').forEach((v) => { v.src = v.dataset.src; v.removeAttribute('data-src'); });
-      let cur = -1, timer = 0, visible = false;
-      function show(n) {
-        const prev = scenes[cur];
-        if (prev) {
-          prev.classList.remove('on'); prev.classList.add('leaving');
-          setTimeout(() => { prev.classList.remove('leaving'); prev.querySelectorAll('video').forEach((v) => v.pause()); }, 420);
-        }
-        cur = n;
-        const s = scenes[n];
-        if (s.dataset.set) s.dataset.set = s.dataset.set === '0' ? '1' : '0';
-        load(s); load(scenes[(n + 1) % scenes.length]);
-        setTimeout(() => {
-          s.classList.add('on');
-          if (!reduced) s.querySelectorAll('video').forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
-        }, prev ? 260 : 0);
-        [...ticks.children].forEach((t, i) => { t.classList.remove('on'); if (i === n) { t.style.setProperty('--dur', dur(n) / 1000 + 's'); void t.offsetWidth; t.classList.add('on'); } });
-      }
-      function loop() { clearTimeout(timer); if (reduced || !visible) return; timer = setTimeout(() => { show((cur + 1) % scenes.length); loop(); }, dur(cur)); }
-      show(0);
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        sec.classList.toggle('away', !visible);
-        if (visible) { if (!reduced) scenes[cur].querySelectorAll('video').forEach((v) => v.play().catch(() => {})); loop(); }
-        else { clearTimeout(timer); scenes[cur].querySelectorAll('video').forEach((v) => v.pause()); }
-      }, { threshold: 0.15 }).observe(sec);
-      // iOS refuses muted autoplay in Low Power Mode; a tap is a user gesture, so each tap
-      // starts the on-screen loops that are still paused (WebKit grants it per video).
-      if (!reduced) {
-        const kick = () => {
-          const vs = [...scenes[cur].querySelectorAll('video')];
-          vs.forEach((v) => { const r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
-        };
-        ['touchend', 'click'].forEach((t) => document.addEventListener(t, kick, { passive: true }));
-      }
-    })();
-  </script>
-  <script>
-    // WHAT: split the statement into words so each builds in (staggered) when scrolled to and off when it leaves.
     (() => {
-      const sec = document.querySelector('.what'); if (!sec) return;
-      const h = sec.querySelector('h2');
-      const words = h.textContent.trim().split(/\s+/);
-      h.setAttribute('aria-label', h.textContent.trim()); sec.classList.add('away');
-      h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--w:${i}">${w}</span>`).join(' ');
-      new IntersectionObserver(([e]) => sec.classList.toggle('away', !e.isIntersecting), { threshold: 0.4 }).observe(sec);
+      // Headlines marked data-words split into words that build in one by one.
+      document.querySelectorAll('[data-words]').forEach((h) => {
+        const lines = h.innerHTML.split(/<br\s*\/?>/i);
+        let i = 0; const total = h.textContent.trim().split(/\s+/).length;
+        h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+        h.style.setProperty('--n', total);
+        h.innerHTML = lines.map((line) => line.trim().split(/\s+/).map((w) => `<span class="w" aria-hidden="true" style="--w:${i++}">${w}</span>`).join(' ')).join('<br>');
+      });
+
+      // Each section builds in when it scrolls into view and builds off when it leaves.
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.18 });
+      document.querySelectorAll('.b-sec').forEach((s) => io.observe(s));
+
+      // Every "Get invited" / "Join the party" button lands on the signup form with the cursor in it.
+      const signup = document.getElementById('signup');
+      const email = document.getElementById('email-input');
+      document.querySelectorAll('a[href="#signup"]').forEach((a) => a.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('doors').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(() => { email.focus({ preventScroll: true }); signup.classList.remove('flash'); void signup.offsetWidth; signup.classList.add('flash'); }, reduced ? 0 : 600);
+        history.replaceState(null, '', '#signup');
+      }));
+
+      // Gary's clip: loads when near, plays only on screen; reduced motion keeps the poster.
+      const sec = document.getElementById('gpl'), v = sec && sec.querySelector('video');
+      if (v) {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) {
+            if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+            if (!reduced) v.play().catch(() => {});
+          } else v.pause();
+        }, { rootMargin: '200px 0px' }).observe(sec);
+        // iOS refuses muted autoplay in Low Power Mode; a tap is a user gesture, so a tap starts it.
+        if (!reduced) ['touchend', 'click'].forEach((t) => document.addEventListener(t, () => {
+          const r = v.getBoundingClientRect();
+          if (v.paused && v.src && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
+        }, { passive: true }));
+      }
     })();
   </script>
 </body>
