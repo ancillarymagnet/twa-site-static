@@ -7,6 +7,8 @@ export interface Props {
 	socialDescription?: string;
 	/** Site-relative path to a 1200x630 share image; defaults to the Third Wave logo card. */
 	ogImage?: string;
+	/** Keep this page out of search results. */
+	noindex?: boolean;
 }
 
 function normalizeStringProp(
@@ -39,6 +41,7 @@ const {
 	description: rawDescription,
 	socialDescription: rawSocialDescription,
 	ogImage: rawOgImage,
+	noindex = false,
 } = Astro.props;
 
 const title = normalizeStringProp('title', rawTitle);
@@ -110,6 +113,7 @@ const ogImageUrl = siteUrl ? new URL(ogImagePath, siteUrl).toString() : undefine
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={socialDescription} />
 		{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+		{noindex && <meta name="robots" content="noindex" />}
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/png" sizes="48x48" href="/icon-48-261231v01.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/icon-32-261231v01.png" />

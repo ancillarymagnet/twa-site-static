@@ -12,7 +12,7 @@ topBar:
 
 # Infinite ticker copy (single string, will repeat)
 
-ticker: "A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · FEATURE LENGTH · NOT A GAME, NOT A MOVIE · IRL 4 EVER · BRING YOUR PHONE · NO GOGGLES · NO CONTROLLERS · "
+ticker: "A NEW MEDIUM · 100 PLAYERS · ONE SCREEN · NOW PLAYING: GARY'S PARTY LINE · NOT A GAME, NOT A MOVIE · BRING YOUR PHONE · IRL 4 EVER · "
 
 # Hero Section
 
@@ -64,7 +64,7 @@ social:
 # SEO
 seo:
   title: "Third Wave — Making Places Playable"
-  description: "Third Wave is reinventing movie theaters as multiplayer gaming venues. No goggles, no controllers — just your phone and the cinema screen."
+  description: "Third Wave makes big-screen, big-group experiences you play with your own phone."
   socialDescription: "Making places playable."
   keywords: "gaming, irl, immersive, multiplayer, theater, third wave"
 ---
