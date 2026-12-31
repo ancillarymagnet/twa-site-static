@@ -88,13 +88,12 @@
   .split>*{flex:1 1 420px;min-width:0}
   .copy{padding:72px 46px;display:flex;flex-direction:column;justify-content:center;gap:18px}
   .big{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:-0.035em;line-height:.9;font-size:56px}
-  .lede{font-size:18px;line-height:1.6;color:var(--body);max-width:40ch}
+  .lede{font-size:22px;line-height:1.45;color:#f2f2f2;max-width:36ch}
   .people .copy{padding:80px 46px;gap:22px}
   .people .big{font-size:60px}
   .collage{position:relative;overflow:hidden;min-height:440px}
   .collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-  .answer .lede{font-size:22px;line-height:1.45;color:#f2f2f2;max-width:34ch}
   .ko{background:linear-gradient(#fff,#fff) no-repeat 0 0/100% 100%;color:#000;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:440px;border-right:1px solid var(--rule)}
   .cell{position:relative;overflow:hidden}
@@ -103,7 +102,7 @@
 
   .nights{padding:96px 30px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
   .nights .big{line-height:.95}
-  .nights p{font-size:18px;line-height:1.6;color:var(--body)}
+  .nights p{font-size:22px;line-height:1.45;color:#f2f2f2}
   .nights .btn{align-self:center}
 
   .venue-media{position:relative;display:block;height:460px;border-right:1px solid var(--rule);overflow:hidden}
@@ -189,8 +188,7 @@
   @media (max-width:600px){
     .copy,.people .copy{padding:48px 22px}
     .big,.people .big,.gpl .big{font-size:clamp(30px,9.4vw,44px);hyphens:none}
-    .answer .lede{font-size:20px}
-    .lede,.nights p{font-size:16px}
+    .lede,.nights p{font-size:20px}
     .venue h2{font-size:clamp(28px,8vw,34px)}
     .nights{padding:72px 22px}
     .collage{min-height:300px}
