@@ -4,7 +4,8 @@
   Behaviour:
     • EU / EEA / UK / Switzerland visitors  → pixels load ONLY after explicit
       opt-in via the consent banner (GDPR / UK-GDPR / ePrivacy / FADP).
-    • Everyone else                         → pixels load immediately.
+    • Everyone else                         → pixels load once the page has
+                                              finished loading (3s at most).
     • Global Privacy Control (GPC) on       → pixels never load, anywhere.
     • The choice is stored in localStorage so the banner is shown at most once.
     • Any element with [data-tw-choices] (the footer "Your Privacy Choices"
@@ -69,6 +70,18 @@
 
 	var loaded = false;
 	var optedOut = false;
+
+	// Automatic loads wait until the page has finished loading (or 3s, whichever
+	// comes first) so the trackers don't compete with the hero image for the
+	// first paint. A click on the consent banner still loads them at once.
+	function loadPixelsAfterPaint() {
+		var fired = false;
+		function go() { if (fired) return; fired = true; loadPixels(); }
+		if (document.readyState === 'complete') { setTimeout(go, 0); return; }
+		window.addEventListener('load', function () { setTimeout(go, 0); }, { once: true });
+		setTimeout(go, 3000);
+	}
+
 	function loadPixels() {
 		if (loaded) return;
 		loaded = true;
@@ -326,7 +339,7 @@
 		if (gpcOn()) return;
 
 		var prior = read();
-		if (prior === 'granted') { loadPixels(); return; }
+		if (prior === 'granted') { loadPixelsAfterPaint(); return; }
 		if (prior === 'denied') return;
 
 		fetch(TRACE_URL, { cache: 'no-store' })
@@ -337,8 +350,8 @@
 				if (!loc || GATED[loc]) {
 					showBanner(); // EU/EEA/UK/CH or unknown → opt-in
 				} else {
-					store('granted'); // free region → load now
-					loadPixels();
+					store('granted'); // free region → load once the page has painted
+					loadPixelsAfterPaint();
 				}
 			})
 			.catch(function () { showBanner(); }); // fail-safe → gate
