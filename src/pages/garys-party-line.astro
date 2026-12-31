@@ -62,6 +62,8 @@ const fonts = [
 	{ before: 'Copyright 2018 The Lexend Project Authors (', url: 'https://github.com/googlefonts/lexend', after: '), with Reserved Font Name “RevReading Lexend”.' },
 ];
 
+// The game, for search engines and AI answers (schema.org VideoGame).
+const GAME_LD = "{\"@context\": \"https://schema.org\", \"@type\": \"VideoGame\", \"@id\": \"https://thirdwave.fun/garys-party-line/#game\", \"name\": \"Gary's Party Line\", \"url\": \"https://thirdwave.fun/garys-party-line/\", \"description\": \"An outrageous collaborative/competitive party game for 2 to 50 players on one big screen, played using your own phone as a controller. Three courses (Gary's Driving School, Choice Words, Gary's Parents Journey into the Godhead) explore a team drawing mechanic as players self-organize to solve spatial puzzles, with driving, tower-building and metaphysical mini-games in between. Every player leaves with personalized clips, stills, achievements and awards.\", \"image\": \"https://thirdwave.fun/gpl/gpl-og-261112v01.jpg\", \"genre\": [\"Party game\", \"Physics puzzle\"], \"numberOfPlayers\": {\"@type\": \"QuantitativeValue\", \"minValue\": 2, \"maxValue\": 50}, \"playMode\": [\"MultiPlayer\", \"CoOp\"], \"gamePlatform\": \"Shared big screen, with players' own phones as controllers\", \"musicBy\": {\"@type\": \"MusicGroup\", \"name\": \"Braille\"}, \"author\": {\"@type\": \"Organization\", \"@id\": \"https://thirdwave.fun/#org\", \"name\": \"Third Wave\", \"url\": \"https://thirdwave.fun/\"}, \"publisher\": {\"@type\": \"Organization\", \"@id\": \"https://thirdwave.fun/#org\", \"name\": \"Third Wave\", \"url\": \"https://thirdwave.fun/\"}}";
 ---
 
 <Layout
@@ -186,6 +188,7 @@ const fonts = [
 		youtube={siteData.social.youtube}
 		instagram={siteData.social.instagram}
 	/>
+	<script type="application/ld+json" is:inline set:html={GAME_LD} />
 </Layout>
 
 <style>
