@@ -29,3 +29,5 @@ playwright-report/
 
 # Generated image explorations (large, local only)
 docs/gen/
+
+.superpowers/

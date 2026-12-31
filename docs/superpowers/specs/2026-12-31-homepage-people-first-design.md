@@ -6,7 +6,7 @@
 **Why:** a non-gamer (Alec) read the current homepage and said "I don't understand any of this".
 The new page tells an outsider, top to bottom: people have more fun together → Third Wave makes
 big-screen, big-group games you play with your phone → here's what that looks like → here's
-your door in (player, venue, developer, investor).
+which card is yours (player, venue, developer, investor).
 
 ## Scope
 
@@ -28,10 +28,10 @@ your door in (player, venue, developer, investor).
 | 5 | Nights | "DANCE PARTIES. / HIDDEN-ROLE MYSTERIES. / LONG-RUNNING BATTLE EPICS." / "A new medium, / a new way to play, / a thousand reasons to leave the house." / See what's playing → `/garys-party-line/` | — |
 | 6 | Venues | Kicker "For venues" / "A streaming box in your venue, like a Roku for group games." / "Schedule shows → sell tickets → crowds go crazy → they come back with friends." / Talk to us → `/platform` | Zerospace playtest thumbnail + play mark, links to YouTube |
 | 7 | Gary's Party Line | Kicker "Now playing" / "GARY'S PARTY LINE" / blurb / See the game → `/garys-party-line/` | Muted autoplay loop, new file `gpl/gpl-mechanics-notag-261221v01.mp4` (no player tags) + poster |
-| 8 | Doors (`#doors`) | 4-up, 2×2 under 1100px, 1-up under 600px. Players: the existing email form (`#signup`, Get invited, privacy checkbox, `twTrack('sign_up')`) in place of a Sign up button. Venues → `/platform`. Developers → `/dev`. Investors → see decision card | — |
+| 8 | Audience cards (`#doors`): the four cards at the bottom, For players / For venues / For developers / For investors | 4-up, 2×2 under 1100px, 1-up under 600px. For players: the existing email form (`#signup`, Get invited, privacy checkbox, `twTrack('sign_up')`) in place of a Sign up button. Venues → `/platform`. Developers → `/dev`. For investors → `mailto:investors@thirdwave.fun` (Noah creates that inbox before merge) | — |
 | 9 | Footer | Lockup, "A production of Your Free Call Will End Soon, Co.", Privacy Policy / Support / Jobs / Your Privacy Choices, YouTube ↗ / Instagram ↗ / TikTok ↗ (@thirdwavearcade) | `gen/lockup.jpg` |
 
-Every "Get invited" / "Join the party" button scrolls to the email form in the Players door and
+Every "Get invited" / "Join the party" button scrolls to the email form in the For players card and
 focuses the email field.
 
 **Dropped from today's page:** the "what we do" headline under the ticker (section 4 replaces it),
@@ -67,7 +67,7 @@ first frame, the video stays paused on its poster.
 | Buttons | fade + 8px rise, 360ms ease-out, last in each block | fade, 180ms |
 | Images and video | scale 1.04→1 + fade, 700ms ease-out | fade, 300ms |
 | Triptych | columns rise 140ms apart; each cell swaps between its two stills every 8s, rising in and lifting off | columns fade, 240ms |
-| Doors | the four cards rise 80ms apart | fade together, 200ms |
+| Audience cards | the four cards rise 80ms apart | fade together, 200ms |
 | Footer | fade, 400ms | fade, 200ms |
 
 ## Assets to produce
