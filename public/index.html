@@ -128,6 +128,7 @@
   @media (max-width:600px){ .doors{grid-template-columns:minmax(0,1fr)} }
 
   /* signup form (same endpoint and behavior as before), stacked to fit a card */
+  #signup{scroll-margin-top:24px}
   .signup-form{display:flex;flex-direction:column;gap:8px;margin-top:auto;width:100%}
   .email-input{width:100%;background:transparent;border:1px solid var(--rule);padding:14px 14px;color:#fff;font-size:16px;outline:none;font-family:var(--font-sans);border-radius:0;transition:border-color .2s ease}
   .email-input:focus{border-color:#fff}
@@ -327,11 +328,11 @@
 
   <!-- AUDIENCE CARDS -->
   <section class="doors b-sec" id="doors">
-    <div class="door" data-b style="--d:0ms">
+    <div class="door" id="signup" data-b style="--d:0ms">
       <p class="kick">For players</p>
       <h3>Get invited</h3>
       <p>Get notified when we're playtesting and when Third Wave experiences open near you.</p>
-      <form class="signup-form" id="signup">
+      <form class="signup-form" id="signup-form">
         <input type="email" placeholder="you@example.com" required class="email-input" id="email-input" aria-describedby="form-message" aria-label="Email address" />
         <button type="submit" class="submit-btn" id="submit-btn">Get invited</button>
         <label class="agree"><input type="checkbox" id="agree-input" required /><span>I agree to the <a href="/privacy/">Privacy Policy</a>. We&rsquo;ll never sell or share your e-mail address.</span></label>
@@ -377,7 +378,7 @@
 
   <!-- Same form code as EmailSignup.astro (verbatim) -->
   <script>
-    const form = document.getElementById('signup');
+    const form = document.getElementById('signup-form');
     const emailInput = document.getElementById('email-input');
     const submitBtn = document.getElementById('submit-btn');
     const message = document.getElementById('form-message');
@@ -468,7 +469,7 @@
       document.querySelectorAll('.b-sec').forEach((s) => io.observe(s));
 
       // Every "Get invited" / "Join the party" button lands on the signup form with the cursor in it.
-      const signup = document.getElementById('signup');
+      const signup = document.getElementById('signup-form');
       const email = document.getElementById('email-input');
       document.querySelectorAll('a[href="#signup"]').forEach((a) => a.addEventListener('click', (ev) => {
         ev.preventDefault();
