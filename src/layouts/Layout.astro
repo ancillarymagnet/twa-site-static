@@ -98,6 +98,7 @@ const ogImageUrl = siteUrl ? new URL(ogImagePath, siteUrl).toString() : undefine
 		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
 		{pageUrl && <meta property="og:url" content={pageUrl} />}
+		{pageUrl && <link rel="canonical" href={pageUrl} />}
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={socialDescription} />
 		{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
