@@ -131,9 +131,9 @@ const ogImageUrl = siteUrl ? new URL(ogImagePath, siteUrl).toString() : undefine
 	</head>
 	<body>
 		{/* Keeps Cloudflare from rewriting mailto links into /cdn-cgi/l/email-protection (crawlers report those as 404s). */}
-		<Fragment set:html="<!--email_off-->" />
+		<Fragment set:html={"<!--email_off-->"} />
 		<slot />
-		<Fragment set:html="<!--/email_off-->" />
+		<Fragment set:html={"<!--/email_off-->"} />
 	</body>
 </html>
 
